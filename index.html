@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Funding account inactivity tracker with retro cyberpunk neon styling. Control inactivity periods and avoid account expiration.">
+  <title>Inactivity Monitor</title>
+  <!-- Google Fonts for retro digital/sci-fi terminal style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <script src="js/validation.js?v=1.0.0" defer></script>
+  <script src="js/config.js?v=1.0.0" defer></script>
+  <script src="js/settings.js?v=1.0.0" defer></script>
+  <script src="js/debug.js?v=1.0.0" defer></script>
+  <script src="js/app.js?v=1.0.0" defer></script>
+</head>
+<body>
+  <!-- Main Application Wrapper -->
+  <main id="app-container" class="app-container">
+    
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-title-row">
+          <img src="img/favicon.ico" alt="Logo" class="header-icon">
+          <span class="glitch-text" data-text="INACTIVITY_MONITOR">INACTIVITY_MONITOR</span>
+        </div>
+        <span class="system-status">SYS_STATUS: <span id="global-status-text" class="status-safe">OPERATIONAL</span></span>
+      </div>
+      
+      <!-- Statistics bar -->
+      <div class="stats-panel">
+        <div class="stat-box">
+          <span class="stat-label">TOTAL BALANCE</span>
+          <span id="stat-total-balance" class="stat-value text-safe">$0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">TOTAL ACCOUNTS</span>
+          <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ACTIVE SECURE</span>
+          <span id="stat-active" class="stat-value text-safe">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">WARNING STATE</span>
+          <span id="stat-warning" class="stat-value text-warning">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">CRITICAL ALERT</span>
+          <span id="stat-critical" class="stat-value text-critical">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Console Section: Add Account Form -->
+    <section class="console-section">
+      <h2 class="section-title">// REGISTER NEW FUNDING DECK</h2>
+      <form id="add-account-form" class="add-form" novalidate>
+        <div class="input-row">
+          <!-- Account ID Input -->
+          <div class="input-group">
+            <label for="account-id">ACCOUNT ID</label>
+            <input type="text" id="account-id" name="id" placeholder="e.g. 5092841" required autocomplete="off">
+          </div>
+          
+          <!-- Platform / Provider Select -->
+          <div class="input-group">
+            <label for="account-platform">PLATFORM</label>
+            <select id="account-platform" name="platform" required>
+              <option value="cTrader">cTrader</option>
+              <option value="MetaTrader 5">MetaTrader 5</option>
+              <option value="MetaTrader 4">MetaTrader 4</option>
+              <option value="DXtrade">DXtrade</option>
+              <option value="Match-Trader">Match-Trader</option>
+              <option value="Other">Other Platform</option>
+            </select>
+          </div>
+
+          <!-- Initial Balance Input -->
+          <div class="input-group">
+            <label for="account-balance">BALANCE</label>
+            <div class="balance-input-wrapper">
+              <input type="text" id="account-balance" name="balance" placeholder="e.g. 50k" required autocomplete="off">
+              <div class="quick-presets">
+                <button type="button" class="preset-btn" data-preset="10k">10k</button>
+                <button type="button" class="preset-btn" data-preset="25k">25k</button>
+                <button type="button" class="preset-btn" data-preset="50k">50k</button>
+                <button type="button" class="preset-btn" data-preset="100k">100k</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Last Operation Date/Time (Optional, defaults to now) -->
+          <div class="input-group">
+            <label for="account-last-op">LAST OP DATE (OPTIONAL)</label>
+            <input type="datetime-local" id="account-last-op" name="lastOperation">
+          </div>
+
+          <!-- Add Button -->
+          <div class="input-group submit-group" style="flex-direction: row; gap: 0.5rem; align-items: flex-end;">
+            <button type="submit" id="add-btn" class="cyber-btn primary-btn">
+              <span>LOAD_DECK</span>
+            </button>
+            <button type="button" id="debug-random-btn" class="cyber-btn debug-rnd-btn hidden" title="DEBUG: Add Random Deck">
+              <span>+ RND</span>
+            </button>
+          </div>
+        </div>
+        <!-- Form Errors Container -->
+        <div id="form-error" class="error-msg hidden"></div>
+      </form>
+    </section>
+
+    <!-- Main List of Accounts -->
+    <section class="decks-section">
+      <div class="section-header">
+        <h2 class="section-title">// MONITORING ACTIVE DECKS</h2>
+        <div class="header-controls">
+          <div class="sort-controls">
+            <label for="sort-by-select">SORT_BY:</label>
+            <select id="sort-by-select" class="cyber-select">
+              <option value="expiration">EXPIRATION</option>
+              <option value="id">ID</option>
+              <option value="balance">BALANCE</option>
+            </select>
+            <button id="sort-order-btn" class="cyber-btn icon-btn" title="Toggle Sort Order">▲ ASC</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Table Header (Hidden on small screens, nice for desktop spacing) -->
+      <div class="decks-list-header">
+        <div class="col-id">DECK_ID / PLATFORM</div>
+        <div class="col-balance">BALANCE</div>
+        <div class="col-last-op">LAST TRANSACTION</div>
+        <div class="col-progress">DAYS UNTIL EXPIRATION (<span id="limit-display">30</span>-DAY LIMIT)</div>
+        <div class="col-actions">SYS_ACTIONS</div>
+      </div>
+
+      <!-- Accounts Container -->
+      <div id="accounts-list" class="accounts-list">
+        <!-- Generated Dynamically -->
+        <div class="empty-state">
+          <div class="empty-glow-icon">▲</div>
+          <p class="empty-text">NO FUNDING DECKS CURRENTLY LINKED TO THE INTERFACE.</p>
+          <p class="empty-subtext">USE THE INPUT PANELS ABOVE TO LOAD YOUR TRADING ACCOUNTS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>DATABASE: LOCAL_STORAGE</span>
+        <span class="divider">|</span>
+        <span>SYS_VER: v1.0.0</span>
+        <span class="divider">|</span>
+        <span>Made with <span class="neon-heart">♥</span> by <a href="https://github.com/Devilquest" class="author-link" target="_blank" rel="noopener noreferrer">Devilquest</a></span>
+      </div>
+      <div class="footer-right">
+        <span>SYS_TIME: <span id="current-system-time">00:00:00</span></span>
+        <span class="footer-divider">|</span>
+        <button type="button" id="theme-toggle-btn" class="theme-switch" aria-pressed="true" title="Change theme" aria-label="Change theme">
+          <span class="theme-switch-icon theme-switch-icon-light" aria-hidden="true">
+            <svg class="sun" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-switch-icon theme-switch-icon-dark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="12" height="12" fill="currentColor"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+          </span>
+          <span class="theme-switch-indicator" aria-hidden="true"></span>
+        </button>
+        <button id="settings-btn" class="settings-btn" title="System Settings" aria-label="Open Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14" height="14" fill="currentColor"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Custom Modal -->
+    <div id="custom-alert-modal" class="cyber-modal hidden">
+      <div class="cyber-modal-content">
+        <h3 class="cyber-modal-title">// WARNING_SYS</h3>
+        <p id="custom-alert-text" class="cyber-modal-text">ARE YOU SURE?</p>
+        <div class="cyber-modal-actions">
+          <button id="custom-alert-cancel" class="cyber-btn secondary-btn">CANCEL</button>
+          <button id="custom-alert-confirm" class="cyber-btn danger-btn">CONFIRM</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="cyber-modal hidden">
+      <div class="cyber-modal-content settings-modal-content">
+        <h3 class="cyber-modal-title settings-title">// SYSTEM_CONFIG</h3>
+        
+        <div id="settings-error" class="error-msg hidden" style="margin-bottom: 1.25rem;"></div>
+
+        <div class="settings-form">
+          <div class="settings-group">
+            <label for="settings-limit" class="settings-label">INACTIVITY LIMIT (DAYS)</label>
+            <div class="settings-number-wrapper">
+              <input type="number" id="settings-limit" class="settings-input" min="1" max="365">
+              <div class="settings-spin-buttons">
+                <button type="button" class="spin-btn spin-up" aria-label="Increase value">▲</button>
+                <button type="button" class="spin-btn spin-down" aria-label="Decrease value">▼</button>
+              </div>
+            </div>
+          </div>
+          <div class="settings-group">
+            <label for="settings-warning" class="settings-label">WARNING THRESHOLD (DAYS)</label>
+            <div class="settings-number-wrapper">
+              <input type="number" id="settings-warning" class="settings-input" min="1" max="365">
+              <div class="settings-spin-buttons">
+                <button type="button" class="spin-btn spin-up" aria-label="Increase value">▲</button>
+                <button type="button" class="spin-btn spin-down" aria-label="Decrease value">▼</button>
+              </div>
+            </div>
+          </div>
+          <div class="settings-group">
+            <label for="settings-critical" class="settings-label">CRITICAL THRESHOLD (DAYS)</label>
+            <div class="settings-number-wrapper">
+              <input type="number" id="settings-critical" class="settings-input" min="1" max="365">
+              <div class="settings-spin-buttons">
+                <button type="button" class="spin-btn spin-up" aria-label="Increase value">▲</button>
+                <button type="button" class="spin-btn spin-down" aria-label="Decrease value">▼</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-group">
+            <label class="settings-label">DATA MANAGEMENT</label>
+            <div class="settings-actions" style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+              <button id="settings-export-btn" class="cyber-btn primary-btn">EXPORT DATA</button>
+              <button id="settings-import-btn" class="cyber-btn secondary-btn">IMPORT DATA</button>
+              <input type="file" id="settings-import-file" accept=".json" class="hidden">
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+        </div>
+
+        <div class="cyber-modal-actions settings-actions">
+          <button id="settings-reset-btn" class="cyber-btn reset-btn">RESET DEFAULTS</button>
+          <button id="settings-close-btn" class="cyber-btn secondary-btn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>
