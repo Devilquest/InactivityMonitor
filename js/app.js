@@ -72,6 +72,26 @@ function formatTerminalDate(dateInput) {
 }
 
 /**
+ * Formats a date object or ISO string into a short local terminal format without seconds.
+ * @param {Date|string|number} dateInput - The date to format.
+ * @returns {string} Formatted date (YYYY-MM-DD HH:MM).
+ */
+function formatShortTerminalDate(dateInput) {
+  const d = new Date(dateInput);
+  if (isNaN(d.getTime())) return 'N/A';
+  
+  const pad = (num) => String(num).padStart(2, '0');
+  
+  const year = d.getFullYear();
+  const month = pad(d.getMonth() + 1);
+  const day = pad(d.getDate());
+  const hours = pad(d.getHours());
+  const minutes = pad(d.getMinutes());
+  
+  return `${year}-${month}-${day} ${hours}:${minutes}`;
+}
+
+/**
  * Calculates a relative time string from a date.
  * @param {string|Date} dateInput - The starting date.
  * @returns {string} Text representing elapsed time (e.g., "3m ago").
@@ -533,7 +553,10 @@ function renderDecksList() {
       </div>
       <div class="deck-progress-container">
         <div class="countdown-timer-bar">
-          <span class="time-val" data-field="time-val">--d --h --m --s</span>
+          <div class="countdown-values">
+            <span class="time-val" data-field="time-val">--d --h --m --s</span>
+            <span class="expiration-date-val" data-field="expiration-date-val">(----.--.-- --:--)</span>
+          </div>
           <span class="pct-val" data-field="pct-val">100%</span>
         </div>
         <div class="progress-bar-bg">
@@ -595,6 +618,8 @@ function tick() {
     const lastOpMs = new Date(deck.lastOperationAt).getTime();
     const elapsedMs = now - lastOpMs;
     const remainingMs = INACTIVITY_LIMIT_MS - elapsedMs;
+    const expirationMs = lastOpMs + INACTIVITY_LIMIT_MS;
+    const expirationDateStr = formatShortTerminalDate(expirationMs);
     
     let statusClass = 'safe';
     let countdownText = '';
@@ -634,6 +659,7 @@ function tick() {
       const lastOpDate = rowEl.querySelector('[data-field="last-op-date"]');
       const lastOpRelative = rowEl.querySelector('[data-field="last-op-relative"]');
       const timeVal = rowEl.querySelector('[data-field="time-val"]');
+      const expirationDateVal = rowEl.querySelector('[data-field="expiration-date-val"]');
       const pctVal = rowEl.querySelector('[data-field="pct-val"]');
       const progressFill = rowEl.querySelector('[data-field="progress-fill"]');
       
@@ -643,6 +669,10 @@ function tick() {
       
       timeVal.textContent = countdownText;
       timeVal.className = `time-val ${statusClass}`;
+      
+      if (expirationDateVal) {
+        expirationDateVal.textContent = `(${expirationDateStr})`;
+      }
       
       pctVal.textContent = `${Math.round(pct)}%`;
       

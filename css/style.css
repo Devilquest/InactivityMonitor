@@ -577,11 +577,26 @@ input, select, button {
   font-size: 0.75rem;
 }
 
+.countdown-values {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
 .time-val {
   font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: 0.5px;
   font-size: 0.85rem;
+}
+
+.expiration-date-val {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon-text-dim);
+  font-weight: 400;
+  letter-spacing: 0.3px;
 }
 
 .time-val.safe {
