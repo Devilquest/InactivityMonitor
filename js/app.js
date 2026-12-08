@@ -706,6 +706,53 @@ function tick() {
 }
 
 //=============================================
+// DEPRECATION NOTICE MODAL
+//=============================================
+
+const DEPRECATION_ACK_KEY = 'inactivity_monitor_deprecation_ack';
+
+/**
+ * Displays the blocking deprecation notice modal on first visit until the user
+ * explicitly clicks the acknowledgment button. Prevents dismissal via backdrop
+ * clicks or the Escape key.
+ */
+function initDeprecationNotice() {
+  const modal = document.getElementById('deprecation-modal');
+  const ackBtn = document.getElementById('deprecation-ack-btn');
+  if (!modal || !ackBtn) return;
+
+  let isAcknowledged = false;
+  try {
+    isAcknowledged = localStorage.getItem(DEPRECATION_ACK_KEY) === 'true';
+  } catch (e) {
+    isAcknowledged = false;
+  }
+
+  if (isAcknowledged) return;
+
+  modal.classList.remove('hidden');
+  ackBtn.focus();
+
+  const blockEscapeKey = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+
+  document.addEventListener('keydown', blockEscapeKey, true);
+
+  ackBtn.addEventListener('click', () => {
+    try {
+      localStorage.setItem(DEPRECATION_ACK_KEY, 'true');
+    } catch (e) {
+    }
+    modal.classList.add('hidden');
+    document.removeEventListener('keydown', blockEscapeKey, true);
+  }, { once: true });
+}
+
+//=============================================
 // INITIALIZATION
 //=============================================
 
@@ -717,5 +764,6 @@ if (limitDisplay) {
 loadDecks();
 renderDecksList();
 tick();
+initDeprecationNotice();
 
 setInterval(tick, 1000);

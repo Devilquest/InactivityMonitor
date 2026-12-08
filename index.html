@@ -10,17 +10,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="css/style.css?v=1.1.0">
+  <link rel="stylesheet" href="css/style.css?v=1.2.0">
   <script src="js/validation.js?v=1.1.0" defer></script>
   <script src="js/config.js?v=1.1.0" defer></script>
   <script src="js/settings.js?v=1.1.0" defer></script>
   <script src="js/debug.js?v=1.1.0" defer></script>
-  <script src="js/app.js?v=1.1.0" defer></script>
+  <script src="js/app.js?v=1.2.0" defer></script>
 </head>
 <body>
   <!-- Main Application Wrapper -->
   <main id="app-container" class="app-container">
-    
+
+    <!-- Deprecation Notice Banner -->
+    <aside class="deprecation-banner" role="status" aria-label="Project deprecation notice">
+      <div class="deprecation-banner-content">
+        <span class="deprecation-badge">DEPRECATED</span>
+        <p class="deprecation-banner-text">
+          Inactivity Monitor is discontinued and will no longer receive updates. Switch to its successor, <a href="https://devilquest.github.io/CycleMonitor/" class="deprecation-neon-link" target="_blank" rel="noopener noreferrer">CYCLE_MONITOR</a>.
+        </p>
+      </div>
+      <a href="https://devilquest.github.io/CycleMonitor/" class="cyber-btn deprecation-cta-btn" target="_blank" rel="noopener noreferrer">
+        <span>OPEN CYCLE_MONITOR</span>
+        <svg class="external-link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </aside>
+
     <!-- Header Section -->
     <header class="app-header">
       <div class="logo-container">
@@ -247,6 +265,34 @@
         <div class="cyber-modal-actions settings-actions">
           <button id="settings-reset-btn" class="cyber-btn reset-btn">RESET DEFAULTS</button>
           <button id="settings-close-btn" class="cyber-btn secondary-btn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deprecation Modal (Shown once until explicitly acknowledged) -->
+    <div id="deprecation-modal" class="cyber-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="deprecation-modal-title" aria-describedby="deprecation-modal-desc">
+      <div class="cyber-modal-content deprecation-modal-content">
+        <h3 id="deprecation-modal-title" class="cyber-modal-title deprecation-modal-title">// DEPRECATION_NOTICE</h3>
+        <div id="deprecation-modal-desc" class="deprecation-modal-body">
+          <p class="cyber-modal-text">
+            <strong>Inactivity Monitor</strong> is deprecated and will no longer be maintained or updated. Development continues in its successor, <a href="https://devilquest.github.io/CycleMonitor/" class="deprecation-neon-link" target="_blank" rel="noopener noreferrer">CYCLE_MONITOR</a>.
+          </p>
+          <p class="cyber-modal-subtext">
+            Note: Backup formats are not compatible between both tools. This page remains available so you can review your existing entries and move them manually if needed.
+          </p>
+        </div>
+        <div class="cyber-modal-actions deprecation-modal-actions">
+          <a href="https://devilquest.github.io/CycleMonitor/" class="cyber-btn deprecation-cta-btn deprecation-modal-primary-btn" target="_blank" rel="noopener noreferrer">
+            <span>GO TO CYCLE_MONITOR</span>
+            <svg class="external-link-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+          <button type="button" id="deprecation-ack-btn" class="cyber-btn secondary-btn deprecation-modal-secondary-btn">
+            I UNDERSTAND, CONTINUE
+          </button>
         </div>
       </div>
     </div>

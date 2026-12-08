@@ -1,54 +1,63 @@
+> [!WARNING]
+> **This project is deprecated and no longer maintained.**
+> Development continues in its successor, **[CycleMonitor](https://github.com/Devilquest/CycleMonitor)** ([Live App](https://devilquest.github.io/CycleMonitor/)).
+> Backup formats are not compatible between both tools. This site remains online so existing users can review their current entries and move them manually if needed.
+
 <div align="center">
 
 # Inactivity Monitor
 
 **A cyberpunk-styled local dashboard to track funding account inactivity and prevent expiration.**
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-10b981.svg)](https://devilquest.github.io/InactivityMonitor/)
+![Status](https://img.shields.io/badge/status-deprecated-f59e0b.svg)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](#changelog)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](#license)
+[![Successor: CycleMonitor](https://img.shields.io/badge/Successor-CycleMonitor-10b981.svg)](https://devilquest.github.io/CycleMonitor/)
 
-[Try it live → devilquest.github.io/InactivityMonitor](https://devilquest.github.io/InactivityMonitor/)
+[Switch to CycleMonitor → devilquest.github.io/CycleMonitor](https://devilquest.github.io/CycleMonitor/)
 
 </div>
 
 ---
 
 ## Table of Contents
+
+### General Information
 - [About the Project](#about-the-project)
 - [Key Features](#key-features)
 - [How it Works](#how-it-works)
+
+### Technical Deep Dive
 - [Getting Started](#getting-started)
 - [Architecture & Technologies](#architecture-and-technologies)
 - [Usage & Examples](#usage-and-examples)
 - [Credits & Contact](#credits-and-contact)
 - [Changelog](#changelog)
 - [License](#license)
-- [Donations](#donations)
 
 ---
 
-## About the Project <a id="about-the-project"></a>
+## About the Project
 
 Inactivity Monitor is a client-side web application designed to help traders monitor inactivity limits on funding accounts (e.g., 30-day inactivity rules). It tracks timestamps for individual accounts, displays real-time countdown timers alongside target expiration dates, and alerts users when accounts enter Warning or Critical thresholds.
 
-The application runs entirely in the browser using Vanilla Web technologies and relies on `localStorage` for data persistence.
+The application runs in the browser using Vanilla Web technologies and relies on `localStorage` for data persistence.
 
 ---
 
-## Key Features <a id="key-features"></a>
-- **Zero-Server Local Storage**: Operates entirely in the browser. All account records and settings are stored in `localStorage` without external databases or tracking.
+## Key Features
+- **Zero-Server Local Storage**: Operates locally in the browser. All account records and settings are stored in `localStorage` without external databases or tracking.
 - **Real-Time Countdown & Expiration Date**: Displays live countdown timers alongside exact target expiration timestamps (`YYYY-MM-DD HH:mm`) updated per second.
 - **Status Monitoring**: Per-account progress bars and indicator lights (Safe, Warning, Critical) based on user-defined inactivity thresholds.
 - **Configurable Thresholds**: Custom inactivity limits and alert breakpoints configurable via the settings interface.
 - **Flexible Transaction Logging**: Log manual operations at the current time or backdate operations to specific historical dates.
 - **Sorting & Filtering**: Sort accounts by expiration date, account ID, or account balance in ascending or descending order.
 - **Data Export & Import**: Backup and restore application state via JSON files with schema validation on import.
-- **Dark/Light Mode**: Styled cyberpunk interface supporting seamless theme toggling via the View Transition API.
+- **Dark/Light Mode**: Cyberpunk interface supporting theme toggling via the View Transition API.
 
 ---
 
-## How it Works <a id="how-it-works"></a>
+## How it Works
 
 ### Account Management
 1. **Register Account**: Enter an Account ID, select a trading platform, and set an initial balance. Optionally specify a past operation date.
@@ -59,11 +68,9 @@ The application runs entirely in the browser using Vanilla Web technologies and 
 
 ---
 
-# Technical Deep Dive <a id="technical-deep-dive"></a>
+## Technical Deep Dive
 
----
-
-## Getting Started <a id="getting-started"></a>
+## Getting Started
 
 ### Prerequisites
 - Any modern web browser supporting ES6 and standard HTML5/CSS3 APIs (Chrome, Firefox, Safari, Edge).
@@ -137,29 +144,30 @@ The application runs entirely in the browser using Vanilla Web technologies and 
 
 ---
 
-## Changelog <a id="changelog"></a>
+## Changelog
 
 ### [1.1.0]
-- **Target Expiration Display**: Added exact calendar target expiration date and time (`YYYY-MM-DD HH:mm`) alongside remaining days/hours countdown timer.
+- **Added**: Calendar expiration display.
+  - **Target expiration display**: Exact calendar target expiration date and time (`YYYY-MM-DD HH:mm`) alongside the remaining days/hours countdown timer.
 
 ### [1.0.0]
-- Initial release.
-- **Account Monitoring**: Per-account tracking with automated sorting by expiration, ID, or balance.
-- **Dynamic Thresholds**: Configurable Safe, Warning, and Critical threshold alerts.
-- **Data Portability**: Full state export and import via validated JSON files.
-- **Theme & Interface**: Cyberpunk terminal aesthetic with Dark/Light mode support.
-- **Privacy First**: Zero-server local storage architecture.
+- **Added**: Initial release.
+  - **Account monitoring**: Per-account tracking with sorting by expiration, ID, or balance.
+  - **Dynamic thresholds**: Configurable Safe, Warning, and Critical threshold alerts.
+  - **Data portability**: Full state export and import via validated JSON files.
+  - **Theme and interface**: Cyberpunk terminal interface with Dark/Light mode support.
+  - **Local-only storage**: Browser `localStorage` persistence with no external backend.
 
 ---
 
-## License <a id="license"></a>
-This project is licensed under the [MIT License](LICENSE).
+## License
+This project is licensed under the MIT License.
 
-Copyright (c) 2026 Devilquest.
+Copyright &copy; 2026 Devilquest.
 
 ---
 
-## Donations <a id="donations"></a>
+## Donations
 **Donations are always greatly appreciated. Thank you for your support!**
 
 <div align="center">
